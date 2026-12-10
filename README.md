@@ -2,6 +2,8 @@
 
 [![Tournament QA CI](https://github.com/EugeneM321/tournament-qa-portfolio/actions/workflows/qa.yml/badge.svg?branch=main)](https://github.com/EugeneM321/tournament-qa-portfolio/actions/workflows/qa.yml?query=branch%3Amain)
 
+*Independent, AI-assisted QA demonstration using synthetic data.*
+
 An independent QA case study for a synthetic tournament scoring demo. An invalid score must leave the last saved match result and standings intact. Valid results must accept both inclusive boundaries, award the correct draw points, and avoid accumulating points when an organizer republishes the same score.
 
 **How it is verified:** Postman/Newman submits URL-encoded forms, checks HTML responses, and independently reads the match and standings after writes. Cypress checks the same business risk in the browser. The keyboard scenario tabs to Publish, activates it with Space, checks HTTP 422, and verifies that focus moves to the field with its associated error. Roles are synthetic and state is in memory.
@@ -57,3 +59,9 @@ The pull-request and main-branch workflow publishes JUnit reports and a job summ
 
 
 The demo, test strategy, manual cases, automation, and CI were created for this independent synthetic portfolio.
+
+## Technical walkthrough
+
+**Trace a rejected score.** Start with the [risk and traceability map](docs/risk-and-traceability.md), then follow the Newman read-back of the saved result and standings. Compare it with Cypress coverage of keyboard submission and error focus. The in-memory fixture makes resets deterministic and does not establish behavior with persistent storage or concurrent users.
+
+[Back to the portfolio index](https://github.com/EugeneM321/qa-automation-portfolio)
